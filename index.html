@@ -1,440 +1,171 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SPJM Tech | Servicio técnico de laptops en La Piedad, Michoacán</title>
-<meta name="claude:search" content="Sitio inmersivo y oscuro de SPJM Tech, servicio técnico de laptops en La Piedad, Michoacán. Muestra una figura 3D de puntos (laptop, esfera, nudo, ola) que se transforma al hacer scroll, partículas que forman las letras SPJM al inicio, titulares cuyas letras reaccionan al cursor, un diagnóstico cuya recomendación aparece justo debajo de la opción tocada y se puede cerrar, paleta azul y verde tomada del logo SPJM, ilustración del Puente Cabadas sobre el Río Lerma de La Piedad, un río de puntos en 3D, secciones numeradas con pausas visuales a pantalla completa, fondo con brillos de color que cambian por sección y cuadrícula de circuito, olas de agua en la parte baja que se mueven y hacen ondas con cada scroll, títulos cuyas letras ondulan al desplazarte, indicadores de que cada servicio se abre al tocarlo, íconos por servicio, estimado de precio en vivo con el domicilio como extra, botón flotante de WhatsApp, partículas que reaccionan al cursor, transiciones de cortina, sonido opcional, un catálogo de servicios con precios, un selector de fallas y un formulario que envía la cotización por WhatsApp. Estilo experimental tipo estudio creativo.">
-<meta name="description" content="Mantenimiento, formateo, upgrades y reparación de laptops en La Piedad, Michoacán. Catálogo con precios de mano de obra.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@500;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071019">
+<meta name="description" content="SPJM Tech: servicio técnico y desarrollo de software en La Piedad, Michoacán.">
+<title>SPJM Tech — Tecnología que conecta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"}}</script>
 <style>
-:root{--ink:#070a12;--ink2:#0d1320;--line:#1c2638;--bone:#e8eef7;--mute:#a8b7cd;--amber:#3aa4ff;--grn:#3de0b5;--g:linear-gradient(90deg,#2d86f5,#3de0b5);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{background:var(--ink);color:var(--bone);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
-::selection{background:var(--amber);color:var(--ink)}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main,header,footer{position:relative;z-index:1}
-#wipe{position:fixed;inset:0;background:var(--amber);z-index:96;transform:translateY(100%);pointer-events:none}
-#wipe.in{transform:none;transition:transform .5s cubic-bezier(.77,0,.18,1)}
-#wipe.out{transform:translateY(-100%);transition:transform .6s cubic-bezier(.77,0,.18,1)}
-#snd{font:500 12px "JetBrains Mono",monospace;background:none;border:1px solid currentColor;padding:4px 10px;opacity:.9;cursor:pointer}
-#snd[aria-pressed=true]{opacity:1}
-.ch{display:inline-block;transition:transform .3s cubic-bezier(.16,1,.3,1),color .2s;will-change:transform}
-.probs .card{grid-column:1/-1;background:#142038;border-left-width:4px;animation:up .5s both,gl2 1.2s .3s 2}
-@keyframes gl2{0%{box-shadow:0 0 0 0 rgba(58,164,255,.6)}100%{box-shadow:0 0 0 22px rgba(58,164,255,0)}}
-.probs .card .x{background:none;border:1px solid var(--line);color:var(--mute);width:40px;height:40px;cursor:pointer;font-size:16px}
-.probs .card .x:hover{color:var(--bone);border-color:var(--amber)}
-.hero{align-items:flex-start}
-.logo{display:flex;align-items:center;gap:10px}
-.mark,.ld{fill:none;stroke:url(#gg);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(58,164,255,.55))}
-.mark{height:30px;width:30px;stroke-width:7}
-#loader .ld{width:min(40vw,170px);height:auto;margin:6vh 0 auto}
-.ic{width:34px;height:34px;stroke:var(--amber);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;transition:transform .3s,stroke .3s}
-.prob:hover .ic,.hd:hover .ic{transform:scale(1.12) rotate(-6deg);stroke:var(--grn)}
-.probs .prob{justify-content:flex-start;align-items:center}
-.probs .prob i{margin-left:auto}
-.probs .prob[aria-pressed=true] .ic{stroke:var(--ink)}
-.hd .t{display:flex;align-items:center;gap:14px}
-.hd .ic{width:30px;height:30px}
-.price{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ex{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:center;margin-top:30px;padding:24px;border:1px dashed var(--amber);background:rgba(58,164,255,.06)}
-.ex>div{display:flex;gap:16px;align-items:center;max-width:640px}
-.ex p{margin:0;color:var(--mute);font-size:15px}
-.ex b{font:800 22px "JetBrains Mono",monospace;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.chip{display:inline-flex;align-items:center;gap:8px;font:500 12px "JetBrains Mono",monospace;border:1px solid var(--line);padding:6px 12px;margin:0 8px 8px 0;background:rgba(13,19,32,.8)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute)}
-.dot.on{background:var(--grn);box-shadow:0 0 10px var(--grn)}
-#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:85;display:flex;align-items:center;gap:8px;background:var(--g);color:#04101c;font:800 13px "JetBrains Mono",monospace;padding:13px 18px;border-radius:40px;box-shadow:0 8px 30px rgba(58,164,255,.35);transition:transform .25s}
-#fab:hover{transform:translateY(-3px)}
-#fab .ic{width:20px;height:20px;stroke:#04101c}
-#est{font:500 14px "JetBrains Mono",monospace;color:var(--grn);border-left:3px solid var(--grn);padding:10px 14px;background:rgba(61,224,181,.06)}
-#est:empty{display:none}
-.tgl{width:38px;height:38px;border:1px solid var(--amber);border-radius:50%;position:relative;flex:none;justify-self:end;transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s,border-color .3s}
-.tgl::before,.tgl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--amber);transition:background .3s}
-.tgl::after{transform:rotate(90deg)}
-.hd:hover .tgl{background:rgba(58,164,255,.18)}
-.hd:hover{background:rgba(58,164,255,.04)}
-.svc{transition:background .4s}
-.svc.open{background:linear-gradient(90deg,rgba(58,164,255,.07),transparent)}
-.svc.open .tgl{transform:rotate(135deg);background:var(--g);border-color:transparent}
-.svc.open .tgl::before,.svc.open .tgl::after{background:#04101c}
-.svc.open .hd .t{color:var(--grn)}
-.probs .prob .tgl{width:30px;height:30px;opacity:1}
-.probs .prob:hover .tgl{background:rgba(58,164,255,.18)}
-.probs .prob[aria-pressed=true] .tgl{background:#04101c;border-color:#04101c;transform:rotate(135deg)}
-.hint{display:flex;align-items:center;gap:12px;font:500 13px "JetBrains Mono",monospace;color:var(--grn);margin:-26px 0 26px}
-.hint i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--grn);animation:pl 1.6s infinite}
-@keyframes pl{0%{box-shadow:0 0 0 0 rgba(61,224,181,.6)}100%{box-shadow:0 0 0 12px rgba(61,224,181,0)}}
-.band{padding:100px 0 30px;text-align:center}
-.band svg{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto;fill:none;stroke:url(#gg2);stroke-width:3;stroke-linecap:round}
-.band .w{stroke-dasharray:18 14;animation:fl 4s linear infinite;opacity:.7}
-.band .w2{animation-duration:6s;animation-direction:reverse;opacity:.4}
-@keyframes fl{to{stroke-dashoffset:-64}}
-@property --c1{syntax:"<color>";inherits:true;initial-value:#2d86f5}
-@property --c2{syntax:"<color>";inherits:true;initial-value:#3de0b5}
-body{transition:--c1 1.2s,--c2 1.2s}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 600px at 85% 8%,rgba(45,134,245,.26),transparent 70%),radial-gradient(800px 600px at 4% 96%,rgba(61,224,181,.18),transparent 70%);background:radial-gradient(900px 600px at 85% 8%,color-mix(in srgb,var(--c1) 30%,transparent),transparent 70%),radial-gradient(800px 600px at 4% 96%,color-mix(in srgb,var(--c2) 22%,transparent),transparent 70%),radial-gradient(700px 500px at 50% 50%,rgba(90,60,200,.12),transparent 70%)}
-body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(58,164,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(58,164,255,.07) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 75%)}
-body[data-sec=servicios]{--c1:#3de0b5;--c2:#2d86f5}
-body[data-sec=proceso]{--c1:#7a5cf0;--c2:#2d86f5}
-body[data-sec=sobre-mi]{--c1:#2d86f5;--c2:#7a5cf0}
-body[data-sec=contacto]{--c1:#3de0b5;--c2:#3de0b5}
-section{position:relative}
-section::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--amber),var(--grn),transparent)}
-section::before{content:attr(data-n) "  /  " attr(data-t);position:absolute;top:0;left:max(22px,calc(50% - 528px));transform:translateY(-50%);font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--grn);background:var(--ink);border:1px solid var(--line);padding:5px 14px;z-index:2}
-.stage{position:relative;height:52vh;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.stage b{display:block;font:800 clamp(120px,30vw,360px)/.8 "JetBrains Mono",monospace;letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px rgba(58,164,255,.8);filter:drop-shadow(0 0 30px rgba(58,164,255,.25))}
-.stage span{font:500 13px "JetBrains Mono",monospace;color:var(--grn);margin-top:18px;letter-spacing:.08em}
-#wt{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main p,main li,.stage span{text-shadow:0 0 14px rgba(7,10,18,.95),0 0 3px rgba(7,10,18,.7)}
-.f::placeholder{color:#8a9bb3;opacity:1}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--g);z-index:90}
-/* loader */
-#loader{position:fixed;inset:0;background:var(--ink);z-index:100;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;transition:transform .9s cubic-bezier(.77,0,.18,1)}
-#loader.done{transform:translateY(-100%)}
-#pct{font:800 clamp(80px,22vw,260px)/.9 "JetBrains Mono",monospace;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-#loader p{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--mute);margin-bottom:10px}
-/* nav */
-header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:80;mix-blend-mode:difference}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font:800 17px "JetBrains Mono",monospace;letter-spacing:-.02em}
-nav{display:flex;gap:26px;font:500 13px "JetBrains Mono",monospace}
-nav a{opacity:.9;transition:opacity .2s}nav a:hover{opacity:1}
-@media(max-width:720px){nav a:not(:last-child){display:none}}
-/* hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
-.tag{font:500 13px "JetBrains Mono",monospace;color:var(--amber);margin-bottom:28px}
-h1{font:800 clamp(46px,12.5vw,170px)/.92 "JetBrains Mono",monospace;letter-spacing:-.05em;text-transform:uppercase}
-h1 .l{display:block;overflow:hidden}
-h1 .l>span{display:block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.go h1 .l>span{transform:none}
-h1 .l:nth-child(2)>span{transition-delay:.12s;-webkit-text-stroke:2px var(--bone);color:rgba(232,238,247,.1)}
-h1 .l:nth-child(3)>span{transition-delay:.24s}
-.sub{max-width:520px;margin:34px 0 40px;color:var(--bone);opacity:1;font-size:19px}
-.cta{display:inline-flex;gap:12px;align-items:center;font:800 14px "JetBrains Mono",monospace;background:var(--g);color:#04101c;padding:18px 28px;transition:transform .25s,background .25s}
-.cta:hover{background:var(--bone);transform:translateX(6px)}
-.scroll{position:absolute;bottom:26px;right:22px;font:500 12px "JetBrains Mono",monospace;color:var(--mute);writing-mode:vertical-rl}
-/* marquee */
-.mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:rgba(7,10,18,.7);padding:16px 0}
-.mq div{display:inline-block;animation:mq 28s linear infinite;font:800 clamp(22px,4vw,40px) "JetBrains Mono",monospace;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px var(--mute)}
-.mq b{color:var(--amber);-webkit-text-stroke:0;margin:0 22px}
-@keyframes mq{to{transform:translateX(-50%)}}
-/* sections */
-section{padding:110px 0}
-h2{font:800 clamp(34px,7vw,82px)/1 "JetBrains Mono",monospace;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:18px}
-.lead{color:var(--mute);max-width:560px;margin-bottom:46px}
-.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}
-.rv.in{opacity:1;transform:none}
-/* diagnosis */
-.probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.prob{background:var(--ink2);text-align:left;padding:26px 22px;border:0;cursor:pointer;transition:background .25s,color .25s;display:flex;justify-content:space-between;gap:12px}
-.prob:hover{background:#142038}
-.prob[aria-pressed=true]{background:var(--amber);color:var(--ink)}
-.prob i{font:500 12px "JetBrains Mono",monospace;opacity:.6;font-style:normal}
-#res{margin-top:22px;min-height:20px}
-.card{border-left:3px solid var(--amber);background:rgba(13,19,32,.92);padding:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;animation:up .6s both}
-@keyframes up{from{opacity:0;transform:translateY(18px)}}
-/* services */
-.svc{border-top:1px solid var(--line)}
-.svc:last-child{border-bottom:1px solid var(--line)}
-.hd{width:100%;display:grid;grid-template-columns:56px 1fr auto 40px;gap:12px;align-items:center;background:none;border:0;text-align:left;padding:26px 0;cursor:pointer}
-.hd .n{font:500 12px "JetBrains Mono",monospace;color:var(--amber)}
-.hd .t{font:800 clamp(20px,3.6vw,40px)/1.1 "JetBrains Mono",monospace;letter-spacing:-.03em;transition:transform .35s,color .3s}
-.hd:hover .t{transform:translateX(12px);color:var(--amber)}
-.hd .p{font:800 clamp(16px,2.4vw,26px) "JetBrains Mono",monospace;white-space:nowrap}
-.bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.16,1,.3,1)}
-.svc.open .bd{grid-template-rows:1fr}
-.bd>div{overflow:hidden}
-.in2{padding:0 0 34px 68px;display:grid;gap:22px;max-width:860px}
-.tg{display:inline-block;font:500 11px "JetBrains Mono",monospace;border:1px solid var(--line);padding:3px 10px;color:var(--mute);margin-bottom:10px}
-.in2 ul{list-style:none;padding:0}
-.in2 li{padding:4px 0;color:var(--bone);opacity:1}
-.in2 li::before{content:"→ ";color:var(--amber)}
-.in2 small{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--amber);margin-bottom:4px}
-.paused .t,.paused .p{opacity:.65}
-@media(max-width:600px){.hd{grid-template-columns:40px 1fr 38px}.hd .p{grid-column:2;grid-row:2}.hd .tgl{grid-column:3;grid-row:1/3}.in2{padding-left:0}}
-/* process */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.st{background:var(--ink2);padding:34px 26px}
-.st b{display:block;font:800 54px "JetBrains Mono",monospace;color:transparent;-webkit-text-stroke:1px var(--amber);margin-bottom:14px}
-.st h3{font:800 18px "JetBrains Mono",monospace;margin-bottom:8px;text-transform:uppercase}
-.st p{color:var(--mute);font-size:15px}
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.about h3{font:500 13px "JetBrains Mono",monospace;color:var(--amber);margin-bottom:14px}
-.about p,.about li{opacity:1}.about ul{list-style:none;padding:0}.about li{padding:6px 0;border-bottom:1px solid var(--line)}
-@media(max-width:760px){.about{grid-template-columns:1fr;gap:30px}}
-/* form */
-form{display:grid;gap:22px;max-width:680px}
-label,legend{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--amber);margin-bottom:8px}
-.f{width:100%;background:var(--ink2);border:1px solid var(--line);padding:14px 16px;transition:border-color .2s}
-.f:focus{outline:0;border-color:var(--amber)}
-fieldset{border:0;padding:0;margin:0}
-.rd{display:flex;align-items:center;gap:10px;margin-bottom:8px;font:400 16px "IBM Plex Sans",sans-serif;color:var(--bone);cursor:pointer}
-.rd input{accent-color:var(--amber);width:16px;height:16px}
-button.cta{border:0;cursor:pointer;justify-self:start}
-footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font:500 12px "JetBrains Mono",monospace;background:rgba(7,10,18,.8)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-/* cursor */
-#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--amber);border-radius:50%;pointer-events:none;z-index:95;transition:width .25s,height .25s,margin .25s,background .25s;mix-blend-mode:difference;display:none}
-#cur.h{width:70px;height:70px;margin:-35px 0 0 -35px;background:var(--amber)}
-@media(pointer:fine){#cur{display:block}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .l>span{transform:none}}
+:root{--bg:#071019;--blue:#3995ff;--mint:#55e2c0;--white:#eff7fa;--muted:#aabcc9;--mono:"JetBrains Mono",monospace;--sans:"IBM Plex Sans",sans-serif}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth;scrollbar-color:#327d8a #071019}body{margin:0;min-width:320px;background:var(--bg);color:var(--white);font-family:var(--sans);overflow-x:hidden}a,button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}a{text-decoration:none}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+#world{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#world.dragging{cursor:grabbing}#atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 23%,rgba(1,6,12,.15) 72%,rgba(1,6,12,.42) 100%),linear-gradient(180deg,rgba(4,10,16,.33),transparent 20%,transparent 79%,rgba(3,9,15,.48))}
+#progressTop{position:fixed;z-index:20;left:0;top:0;width:100%;height:2px;background:#243441}#progressTop i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint));box-shadow:0 0 12px var(--mint)}
+header{position:fixed;z-index:15;inset:0 0 auto;height:74px;padding:0 clamp(15px,3vw,44px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg,rgba(4,10,16,.76),rgba(4,10,16,.06));backdrop-filter:blur(6px)}
+.brand{display:flex;gap:10px;align-items:center;flex:none}.brand-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid #55e2c0a6;border-radius:10px;color:var(--mint);font:800 14px var(--mono);box-shadow:0 0 20px #3995ff2a,inset 0 0 15px #55e2c012}.brand-type{font:800 12px var(--mono);letter-spacing:-.05em}.brand-type small{display:block;color:#91a7b7;font:400 8px var(--mono);letter-spacing:.15em;margin-top:3px}
+nav{display:flex;align-items:center;gap:clamp(12px,2vw,25px)}nav button,.mobile-nav button{border:0;background:none;color:#c7d6df;padding:8px 0;font:500 9px var(--mono);letter-spacing:.08em;position:relative}nav button:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--mint);transition:right .2s}nav button:hover,nav button.active{color:var(--mint)}nav button:hover:after,nav button.active:after{right:0}
+.head-actions{display:flex;align-items:center;gap:8px}.control{border:1px solid #99b4c044;background:#081723c9;color:#d8e5eb;padding:9px 11px;font:500 8px var(--mono);letter-spacing:.06em;backdrop-filter:blur(12px)}.control:hover,.control.active{border-color:#55e2c0aa;color:var(--mint)}#menuButton{display:none}.volume{display:flex;align-items:center;gap:6px;color:#adbfcb;font:8px var(--mono)}.volume input{width:55px;accent-color:var(--mint)}.mobile-nav{display:none;position:fixed;z-index:18;right:14px;top:66px;width:200px;padding:8px;background:#081723f2;border:1px solid #7892a355;box-shadow:0 20px 45px #0009;backdrop-filter:blur(15px)}.mobile-nav.open{display:grid}.mobile-nav button{text-align:left;padding:12px;border-bottom:1px solid #ffffff15}.mobile-nav button:last-child{border:0}
+/* The page scroll is the timeline; content is rendered on physical 3D surfaces in the scene. */
+#timeline{position:relative;z-index:2;pointer-events:none}.chapter{height:100svh;min-height:580px;pointer-events:none}#scrollPrompt{position:fixed;z-index:8;left:clamp(15px,3vw,44px);bottom:25px;pointer-events:none;color:#c4d1d9;font:9px var(--mono);letter-spacing:.09em;text-shadow:0 2px 8px #000;transition:opacity .35s}#scrollPrompt strong{display:block;color:var(--mint);font-weight:500;margin-bottom:6px}.mouseIcon{display:inline-block;width:13px;height:20px;border:1px solid #c4d1d9;border-radius:9px;position:relative;vertical-align:middle;margin-right:8px}.mouseIcon:after{content:"";position:absolute;top:4px;left:5px;width:2px;height:5px;background:var(--mint);animation:scrollMark 1.25s infinite}@keyframes scrollMark{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+#chapterHud{position:fixed;z-index:8;right:clamp(15px,3vw,44px);bottom:25px;display:flex;align-items:center;gap:10px;pointer-events:none;color:#c0ced7;font:8px var(--mono);letter-spacing:.08em;text-shadow:0 2px 8px #000}#chapterHud b{color:var(--mint);font-weight:500}#chapterHud .track{width:82px;height:2px;background:#334855}#chapterHud .track i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint))}
+#toast{position:fixed;z-index:30;left:50%;bottom:76px;transform:translateX(-50%);max-width:calc(100% - 28px);padding:10px 14px;background:#081723f5;border:1px solid #55e2c077;color:#e4f1ef;font:9px var(--mono);text-align:center;opacity:0;visibility:hidden;transition:opacity .2s}#toast.show{opacity:1;visibility:visible}
+#fallback{display:none;position:fixed;z-index:4;inset:0;padding:100px 22px 30px;align-content:center;justify-items:center;text-align:center;background:radial-gradient(ellipse at 55% 20%,#173c50,#071019 72%)}#fallback.show{display:grid}#fallback h1{font:800 clamp(34px,8vw,72px)/.95 var(--mono);letter-spacing:-.07em;margin:12px 0}#fallback p{max-width:560px;color:var(--muted);line-height:1.7}#fallback .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}#fallback a{border:1px solid var(--mint);padding:12px 15px;font:600 10px var(--mono)}
+@media(max-width:850px){nav{display:none}#menuButton{display:block}.volume{display:none}}
+@media(max-width:620px){header{height:64px;padding:0 12px}.brand-icon{width:32px;height:32px}.brand-type{font-size:10px}.brand-type small{font-size:7px}.control{padding:8px 9px;font-size:7px}#scrollPrompt{left:13px;bottom:16px;font-size:8px}#chapterHud{right:12px;bottom:16px;gap:7px;font-size:7px}#chapterHud .track{width:45px}.chapter{min-height:540px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mouseIcon:after{animation:none}}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="110" y2="0"><stop offset="0" stop-color="#2d86f5"/><stop offset="1" stop-color="#3de0b5"/></linearGradient></defs>
-<symbol id="i-logo" viewBox="0 0 120 120"><path d="M38 44L18 60l20 16M82 44l20 16-20 16"/><rect x="51" y="50" width="18" height="18" rx="3"/><path d="M60 50V24M56 50v-8L38 28M64 50v-8l18-14M54 68v8l-12 14M60 68v30M66 68v6l16 16"/><circle cx="60" cy="19" r="5"/><circle cx="35" cy="25" r="4"/><circle cx="86" cy="24" r="5"/><circle cx="39" cy="94" r="5"/><circle cx="60" cy="103" r="5"/><circle cx="86" cy="94" r="4"/></symbol>
-<symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path id="bl" d="M12 10C11 6 12 3 15 3c2 0 3 2 1.5 4-1 1.3-2.6 2.3-4.5 3z"/><use href="#bl" transform="rotate(90 12 12)"/><use href="#bl" transform="rotate(180 12 12)"/><use href="#bl" transform="rotate(270 12 12)"/></symbol>
-<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v4.5h-4.5"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
-<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
-<symbol id="i-screen" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20M9.5 8.5l5 4.5M14.5 8.5l-5 4.5"/></symbol>
-<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
-<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7.5 9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></symbol>
-<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6zM9 11h.01M12 11h.01M15 11h.01"/></symbol></svg>
-<div id="bar"></div><div id="cur"></div>
-<div id="loader"><svg class="ld" viewBox="0 0 120 120"><use href="#i-logo"/></svg><p>// SPJM Tech · cargando desde La Piedad…</p><div id="pct">0</div></div>
-<canvas id="wt"></canvas><canvas id="gl"></canvas><canvas id="fx"></canvas><div id="wipe"></div>
-
-<header><div class="wrap"><a href="#top" class="logo"><svg class="mark" viewBox="0 0 120 120"><use href="#i-logo"/></svg>SPJM/TECH</a>
-<nav><button id="snd" aria-pressed="false">sonido: off</button><a href="#diagnostico">Diagnóstico</a><a href="#servicios">Catálogo</a><a href="#proceso">Proceso</a><a href="#contacto">Cotizar →</a></nav></div></header>
-
-<main id="top">
-<div class="wrap hero" id="hero">
-<p class="tag">// La Piedad de Cabadas, Michoacán ·  atención presencial</p>
-<h1><span class="l"><span>Tu laptop,</span></span><span class="l"><span>como el</span></span><span class="l"><span>primer día.</span></span></h1>
-<p class="sub">Mantenimiento, formateo, upgrades y reparaciones. Elige el servicio, mira qué incluye y cuánto cuesta mi mano de obra.</p>
-<a class="cta" href="#diagnostico">¿QUÉ LE PASA A TU LAPTOP? →</a>
-<div style="margin-top:34px"><span class="chip"><i class="dot" id="dot"></i><span id="st">Respondo de 3:00 a 8:00 pm</span></span><span class="chip">Atención presencial</span><span class="chip">Respaldo antes de formatear</span></div>
-<span class="scroll">SCROLL ↓</span>
-</div>
-
-<div class="mq"><div id="mqt"></div></div>
-
-<section id="diagnostico" data-n="01" data-t="DIAGNÓSTICO"><div class="wrap">
-<h2 class="rv">¿Qué le pasa?</h2>
-<p class="lead rv">Toca lo que más se parezca a lo que te pasa: debajo se abre la recomendación. Vuelve a tocar para cerrarla.</p>
-<div class="probs rv" id="probs"></div>
-<div id="res" aria-live="polite"></div>
-</div></section>
-
-<div class="stage" data-k="2"><b class="rv">02</b><span class="rv">CATÁLOGO · PRECIOS CLAROS</span></div>
-<section id="servicios" data-n="02" data-t="CATÁLOGO"><div class="wrap">
-<h2 class="rv">Catálogo</h2>
-<p class="lead rv">Precios orientativos de mano de obra, ajustados al mercado local. Si tu equipo necesita una pieza, te la cotizo aparte según tu modelo.</p>
-<p class="hint rv"><i></i>Toca un servicio para abrirlo: ahí ves qué incluye y cuándo te conviene.</p>
-<div id="svcs" class="rv"></div>
-<div class="ex rv"><div><svg class="ic"><use href="#i-home"/></svg><div><span class="tg">EXTRA · SE SUMA A CUALQUIER SERVICIO</span><p>Voy a donde estás: recojo tu equipo o lo trabajo ahí mismo. Dentro de La Piedad de Cabadas; si estás fuera, escríbeme y te digo cuánto sería.</p></div></div><b>+$100–150</b></div>
-</div></section>
-
-<div class="stage" data-k="3"><b class="rv">03</b><span class="rv">CÓMO TRABAJO · SIN SORPRESAS</span></div>
-<section id="proceso" data-n="03" data-t="PROCESO"><div class="wrap">
-<h2 class="rv">Cómo trabajo</h2>
-<div class="steps rv">
-<div class="st"><b>01</b><h3>Primero te explico</h3><p>Te digo qué necesita tu equipo y si el servicio lleva refacción, antes de que decidas.</p></div>
-<div class="st"><b>02</b><h3>Respaldo antes de formatear</h3><p>Cuando hay formateo, primero respaldo tus archivos personales.</p></div>
-<div class="st"><b>03</b><h3>Tus archivos son tuyos</h3><p>Guardo el respaldo solo durante la garantía y luego lo borro. No abro tus archivos, salvo para comprobar el estado del equipo o por un reclamo de garantía.</p></div>
-<div class="st"><b>04</b><h3>Lo ves con fotos</h3><p>En el combo te mando un reporte fotográfico de lo que hice.</p></div>
-</div></div></section>
-
-<div class="band rv"><div class="wrap">
-<svg viewBox="0 0 1200 240" role="img" aria-label="Ilustración estilizada del Puente Cabadas sobre el Río Lerma"><defs><linearGradient id="gg2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#2d86f5"/><stop offset="1" stop-color="#3de0b5"/></linearGradient></defs>
-<path d="M20 86H1180" stroke-width="12" stroke-dasharray="3 21"/><path d="M20 102H1180M20 120H1180"/>
-<path d="M60 190a90 90 0 0 1 180 0M240 190a90 90 0 0 1 180 0M420 190a90 90 0 0 1 180 0M600 190a90 90 0 0 1 180 0M780 190a90 90 0 0 1 180 0M960 190a90 90 0 0 1 180 0"/>
-<path class="w" d="M0 206q50-12 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0"/><path class="w w2" d="M0 222q50 12 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0"/></svg>
-<p class="mono" style="color:var(--grn);font-size:13px;margin-top:18px">PUENTE CABADAS · RÍO LERMA · LA PIEDAD DE CABADAS</p>
-<p style="max-width:620px;margin:10px auto 0;color:var(--mute)">Aquí el Lerma marca el límite entre Michoacán y Guanajuato. Yo atiendo el la piedad de cabadas</p>
-</div></div>
-<section id="sobre-mi" data-n="04" data-t="QUIÉN SOY"><div class="wrap">
-<h2 class="rv">Quién soy</h2>
-<div class="about rv">
-<p>Soy Juan Manuel. Estudio Ingeniería en Sistemas Computacionales en el Tec de La Piedad, con enfoque en ciberseguridad, y atiendo cada equipo yo mismo. Trabajo desde La Piedad, la puerta norte de Michoacán.</p>
-<div><h3>// FORMACIÓN</h3><ul>
-<li>Carrera técnica en programación · Preparatoria</li>
-<li>Constancia: Introducción a la Electrónica · 30 h · INFOTEC, Gobierno de México (marzo–mayo 2026)</li>
-<li>Participante en AI-SED 2026 · concurso de diseño de PCB con IA · anteproyecto entregado</li></ul></div>
-</div></div></section>
-
-<div class="stage" data-k="0"><b class="rv">05</b><span class="rv">COTIZAR · TE CONTESTO POR WHATSAPP</span></div>
-<section id="contacto" data-n="05" data-t="COTIZAR"><div class="wrap">
-<h2 class="rv">Arma tu mensaje</h2>
-<p class="lead rv">Llena esto y me llega completo por WhatsApp, así no tengo que preguntarte lo básico. Si prefieres, escríbeme directo al <a href="https://wa.me/527206895538" target="_blank" rel="noopener" style="color:var(--grn)">+52 720 689 5538</a>.</p>
-<form id="form" class="rv">
-<div><label for="modelo">MODELO DE TU LAPTOP</label><input class="f" id="modelo" required placeholder="Ej. HP Pavilion 15 o Lenovo IdeaPad 3"></div>
-<div><label for="servicio">SERVICIO</label><select class="f" id="servicio"></select></div>
-<div><label for="problema">¿QUÉ LE PASA? (OPCIONAL)</label><textarea class="f" id="problema" rows="3" placeholder="Ej. Se apaga a los 10 minutos y el ventilador suena muy fuerte"></textarea></div>
-<fieldset><legend>TIEMPO DE ESPERA </legend>
-<label class="rd"><input type="radio" name="u" value="TIMEPO DE ESPERA" checked> · 3 a 5 días</label>
-<label class="rd"><input type="radio" name="u" value="Urgente (el mismo día, con menos detalle)"> Urgente · el mismo día, una revision menos detalle, junto un diagnóstico de que si es posible hacerlo con un incremento de costo · escríbeme antes de las 6:00 pm</label></fieldset>
-<fieldset><legend>¿DÓNDE PREFIERES EL SERVICIO? (OPCIONAL)</legend>
-<label class="rd"><input type="radio" name="d" value="Entrego el equipo en tu domicilio/lugar" checked> Entregar el equipo a mi domicilio/lugar</label>
-<label class="rd"><input type="radio" name="d" value="Que vayas a mi domicilio (+$100–150)"> Voy a tu domicilio/lugar · +$100–150 <span style="color:var(--mute)">(extra, no es una cotización aparte)</span></label></fieldset>
-<div id="est" aria-live="polite"></div>
-<button class="cta" type="submit">ENVIAR POR WHATSAPP →</button>
-</form>
-</div></section>
+<audio id="ambient" src="./spjm-lounge-original.mp3" preload="metadata" loop></audio>
+<canvas id="world" aria-label="Sala digital tridimensional de SPJM Tech. Usa el desplazamiento para avanzar por el recorrido y arrastra horizontalmente para mirar."></canvas><div id="atmosphere"></div><div id="progressTop"><i id="progressFill"></i></div>
+<header>
+ <a href="#inicio" class="brand" id="brandHome"><span class="brand-icon">S</span><span class="brand-type">SPJM TECH<small>LA PIEDAD · MICHOACÁN</small></span></a>
+ <nav aria-label="Navegación principal"><button data-go="0" class="active">ENTRADA</button><button data-go="1">HARDWARE</button><button data-go="2">SOFTWARE</button><button data-go="3">CAPACIDADES</button><button data-go="6">CONTACTO</button></nav>
+ <div class="head-actions"><button class="control" id="menuButton" aria-expanded="false">ZONAS +</button><label class="volume"><span>VOL</span><input id="volume" type="range" min="0" max="100" value="22" aria-label="Volumen de música"></label><button class="control" id="soundButton" aria-pressed="false">SONIDO OFF</button></div>
+</header>
+<div class="mobile-nav" id="mobileNav"><button data-go="0">00 · ENTRADA</button><button data-go="1">01 · HARDWARE</button><button data-go="2">02 · SOFTWARE</button><button data-go="3">03 · CAPACIDADES</button><button data-go="4">04 · PROCESO</button><button data-go="5">05 · FILOSOFÍA</button><button data-go="6">06 · CONTACTO</button></div>
+<div id="scrollPrompt"><strong>ENTRA AL UNIVERSO SPJM</strong><span class="mouseIcon"></span>DESLIZA PARA RECORRER · ARRASTRA PARA MIRAR</div>
+<div id="chapterHud"><b id="chapterNumber">00 / 06</b><span id="chapterName">ENTRADA</span><span class="track"><i id="chapterFill"></i></span></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="fallback"><div style="font:500 10px 'JetBrains Mono';letter-spacing:.18em;color:#55e2c0">SPJM TECH / ACCESO ALTERNATIVO</div><h1>TECNOLOGÍA QUE CONECTA.</h1><p>Este navegador no pudo iniciar WebGL. Accede directamente a cualquiera de nuestras áreas.</p><div class="links"><a href="/servicio-tecnico">SERVICIO TÉCNICO ↗</a><a href="/software">SOFTWARE & DESARROLLO ↗</a></div></div>
+<main id="timeline" aria-label="Recorrido de SPJM Tech">
+ <section class="chapter" id="inicio" aria-label="Entrada y dos especialidades"><h1 class="sr-only">SPJM Tech. Servicio técnico y software.</h1></section>
+ <section class="chapter" id="hardware" aria-label="Servicio técnico"><h2 class="sr-only">Diagnóstico, reparación, mantenimiento, formateo y actualizaciones de laptops.</h2></section>
+ <section class="chapter" id="software" aria-label="Software y desarrollo"><h2 class="sr-only">Páginas web, sistemas, aplicaciones y automatización.</h2></section>
+ <section class="chapter" id="capacidades" aria-label="Capacidades y ejemplos"><h2 class="sr-only">Sistemas, experiencias web y automatización.</h2></section>
+ <section class="chapter" id="proceso" aria-label="Proceso de trabajo"><h2 class="sr-only">Escuchamos, proponemos y resolvemos.</h2></section>
+ <section class="chapter" id="filosofia" aria-label="Filosofía"><h2 class="sr-only">Tecnología útil, comunicación clara y resultados funcionales.</h2></section>
+ <section class="chapter" id="contacto" aria-label="Contacto"><h2 class="sr-only">Contacta con SPJM Tech en La Piedad, Michoacán.</h2></section>
 </main>
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const isMobile=matchMedia('(max-width:700px)').matches, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const chapterNames=['ENTRADA','HARDWARE','SOFTWARE','CAPACIDADES','PROCESO','FILOSOFÍA','CONTACTO'];
+const chapterIds=['inicio','hardware','software','capacidades','proceso','filosofia','contacto'];
+const chapterColors=[0x55e2c0,0x3995ff,0x55e2c0,0x8d82ff,0x3995ff,0x55e2c0,0x72d8d0];
+// Add your real contact details here before publishing.
+const CONTACT={whatsapp:'',email:''};
+let renderer,scene,camera,clock,floorMesh,floorBase,particles,particlesBase,stageLights=[];
+let targetProgress=0,smoothProgress=0,lookX=0,lookY=0,pointerX=0,pointerY=0,dragging=false,dragStart=null,dragDistance=0,audioEnabled=false,audioRAF=0;
+const stageRoots=Array.from({length:7},()=>[]),hitTargets=[],raycaster=new THREE.Raycaster(),pointerNdc=new THREE.Vector2();
+const vec=(p)=>new THREE.Vector3(p[0],p[1],p[2]);
+const metal=(color,rough=.28,metalness=.7,emissive=0,glow=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness,emissive,emissiveIntensity:glow});
+function box(parent,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m}
+function tube(parent,points,r,color,opacity=.8){const path=new THREE.CatmullRomCurve3(points.map(vec));const m=new THREE.Mesh(new THREE.TubeGeometry(path,Math.max(48,points.length*10),r,8,false),new THREE.MeshBasicMaterial({color,transparent:opacity<1,opacity,depthWrite:false}));parent.add(m);return m}
+function addStage(stage,object){stageRoots[stage].push(object);object.userData.stage=stage;object.visible=stage===0;return object}
+function addStageRoot(stage){const g=new THREE.Group();scene.add(g);addStage(stage,g);return g}
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function wrap(ctx,text,width){const out=[];let line='';for(const word of text.split(/\s+/)){const test=line?line+' '+word:word;if(ctx.measureText(test).width>width&&line){out.push(line);line=word}else line=test}if(line)out.push(line);return out}
 
-<footer><div class="wrap"><span>Hecho en La Piedad de Cabadas · a la orilla del Lerma</span><span>Atiendo y respondo de 3:00 pm a 8:00 pm · WhatsApp +52 720 689 5538</span><span>© 2026 SPJM Tech</span></div></footer>
-<a id="fab" href="https://wa.me/527206895538?text=Hola%2C%20quiero%20cotizar%20el%20servicio%20de%20mi%20laptop" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+// Typography is baked into the face of real scene objects: glass wayfinding, wall signs and exhibits.
+function makeSignTexture(d){const c=document.createElement('canvas');c.width=1400;c.height=900;const x=c.getContext('2d');const accent=d.accent||'#55e2c0';
+ const light=!!d.light;const scale=isMobile?1.16:1;const bg=x.createLinearGradient(0,0,1400,900);if(light){bg.addColorStop(0,'#f0e9e5');bg.addColorStop(.56,'#dce5e3');bg.addColorStop(1,'#bdced0')}else{bg.addColorStop(0,'#11293a');bg.addColorStop(.52,'#0a1a28');bg.addColorStop(1,'#07131f')}x.fillStyle=bg;rounded(x,8,8,1384,884,24);x.fill();
+ x.strokeStyle=light?'rgba(16,39,51,.28)':'rgba(177,217,227,.32)';x.lineWidth=2;x.stroke();x.fillStyle=accent;x.fillRect(58,62,8,54);
+ x.font='600 27px "JetBrains Mono",monospace';x.fillStyle=accent;x.fillText((d.kicker||'SPJM TECH').toUpperCase(),94,103);
+ // Title is large, deliberately short, and gets its own visual zone.
+ const titleLines=(d.title||'').split('\n');let titleSize=(d.titleSize||78)*scale;if(titleLines.length>2)titleSize=Math.min(titleSize,isMobile?69:67);
+ x.font=`800 ${titleSize}px "JetBrains Mono",monospace`;x.fillStyle=light?'#10232d':'#f2f8fa';x.shadowColor=accent;x.shadowBlur=11;let titleY=d.titleY||265;titleLines.slice(0,3).forEach(line=>{x.fillText(line,94,titleY);titleY+=titleSize*1.1});x.shadowBlur=0;
+ let bodyY=titleY+22;x.font=`500 ${(d.bodySize||40)*scale}px "IBM Plex Sans",sans-serif`;x.fillStyle=light?'#263c46':'#d0dde5';const bodyLines=[];for(const p of (d.body||'').split('\n'))bodyLines.push(...wrap(x,p,1210));bodyLines.slice(0,d.bodyMaxLines||2).forEach(line=>{x.fillText(line,98,bodyY);bodyY+=50});
+ if(d.items?.length){let y=Math.max(bodyY+10,d.itemY||600);const fs=(d.itemSize||32)*(isMobile?1.1:1);x.font=`600 ${fs}px "IBM Plex Sans",sans-serif`;for(const item of d.items.slice(0,d.maxItems||3)){x.fillStyle=accent;x.beginPath();x.arc(105,y-10,6,0,Math.PI*2);x.fill();x.fillStyle=light?'#182f38':'#edf5f8';x.fillText(item,128,y);y+=47}}
+ if(d.action){x.fillStyle=accent;x.font='700 29px "JetBrains Mono",monospace';x.fillText(d.action.toUpperCase()+'  ↗',98,842);x.fillStyle=light?'rgba(20,48,57,.35)':'rgba(190,220,232,.42)';x.fillRect(98,858,1190,2)}
+ x.font='500 18px "JetBrains Mono",monospace';x.fillStyle=light?'rgba(25,53,62,.58)':'rgba(195,216,227,.62)';x.textAlign='right';x.fillText('SPJM TECH  /  LA PIEDAD · MX',1300,875);x.textAlign='left';
+ // etched navigation marks stay near the edges, not behind the message
+ x.fillStyle=light?'rgba(24,56,67,.28)':'rgba(190,220,232,.43)';for(let i=0;i<7;i++)x.fillRect(1314,150+i*45,18+(i%3)*12,2);
+ const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;return texture}
+function physicalPanel(parent,opt){const {stage=0,x=0,y=2.5,z=0,w=4.9,h=3.2,accent=0x55e2c0,rot=0,onClick=null}=opt;const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);
+ const backing=box(g,0,0,-.1,w+.2,h+.2,.23,metal(opt.light?0xd3dddb:0x142c3d,opt.light?.48:.22,opt.light?.22:.83,opt.light?0x233b43:accent,opt.light?.02:.16));
+ const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:makeSignTexture({...opt,accent:'#'+new THREE.Color(accent).getHexString()}),toneMapped:false,side:THREE.DoubleSide}));face.position.z=.025;g.add(face);
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w+.22,h+.22,.25)),new THREE.LineBasicMaterial({color:accent,transparent:true,opacity:.9}));edge.position.z=-.1;g.add(edge);
+ // physical mounting rails, fasteners and a subtle status lamp
+ box(g,0,h/2+.18,0,w*.64,.035,.18,metal(accent,.2,.8,accent,.65));
+ for(const sx of [-w*.45,w*.45])for(const sy of [-h*.42,h*.42]){const screw=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.035,12),metal(0xb5cbd5,.2,.9));screw.rotation.x=Math.PI/2;screw.position.set(sx,sy,.09);g.add(screw)}
+ const lamp=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),new THREE.MeshBasicMaterial({color:accent}));lamp.position.set(w/2-.18,h/2-.18,.12);g.add(lamp);
+ const hit=new THREE.Mesh(new THREE.PlaneGeometry(w*.96,h*.95),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));hit.position.z=.08;g.add(hit);if(onClick)hitTargets.push({mesh:hit,group:g,onClick});return g}
+function labelStrip(parent,x,y,z,text,color=0x55e2c0,width=2.6){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);const c=document.createElement('canvas');c.width=900;c.height=180;const x2=c.getContext('2d');x2.fillStyle='#0a1d2b';x2.fillRect(0,0,900,180);x2.fillStyle='#'+new THREE.Color(color).getHexString();x2.fillRect(0,0,8,180);x2.font='700 54px "JetBrains Mono",monospace';x2.fillStyle='#f0f7fa';x2.fillText(text.toUpperCase(),42,108);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const p=new THREE.Mesh(new THREE.PlaneGeometry(width,.52),new THREE.MeshBasicMaterial({map:t,toneMapped:false,transparent:false}));g.add(p);return g}
+function orb(parent,x,y,z,r,color){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,2),new THREE.MeshPhysicalMaterial({color,metalness:.68,roughness:.16,emissive:color,emissiveIntensity:.6,wireframe:true}));m.position.set(x,y,z);m.userData.floatY=y;m.userData.floatAmp=.12;parent.add(m);return m}
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-const WA="527206895538";
-const S=[
-{id:"01",t:"Mantenimiento físico preventivo",p:"$350",tag:"sin refacción",for:["Se calienta demasiado","Se apaga sola por la temperatura","Ventilador con mucho ruido","Mucho tiempo sin limpieza"],inc:["Desarme y retiro del polvo","Pasta térmica Arctic MX-4","Limpieza de ventiladores y disipador","Limpieza exterior de pantalla y teclado"],no:"Solo hago lo que dice este servicio. Si encuentro algo más (un ventilador dañado, por ejemplo), lo hablamos y tú decides si quieres la refacción."},
-{id:"02",t:"Formateo e instalación de sistema",p:"$350",tag:"sin refacción",d:"Trabajo de software a fondo para recuperar la velocidad original de tu laptop.",inc:["Respaldo de tus archivos personales","Reinstalación limpia (Windows 10/11)","Paquetes esenciales (Office, PDF, antivirus)","Controladores oficiales"]},
-{id:"03",t:"Combo: mantenimiento + sistema",p:"$600",tag:"sin refacción · ahorras $100",d:"Las dos cosas en una sola visita: por dentro y por fuera.",inc:["Mantenimiento físico con Arctic MX-4","Respaldo y formateo limpio","Configuración de programas y optimización","Reporte fotográfico de mi trabajo"]},
-{id:"04",t:"Upgrade de disco SSD o RAM",p:"$250",tag:"+ refacción",d:"Para que tu equipo arranque y abra programas mucho más rápido. El precio es mi mano de obra; el SSD o la RAM los cotizo por separado.",inc:["Asesoría sobre SSD o RAM compatible","Instalación en bahía o M.2/NVMe","Clonación exacta o migración de tu sistema"]},
-{id:"05",t:"Cambio de pantalla o teclado",p:"$250–350",tag:"+ refacción",d:"Reemplazo cuidadoso de piezas dañadas. El precio es por mi ensamble; la pieza varía según tu modelo.",inc:["Busco la refacción exacta","Ensamble y pruebas de respuesta y color"]},
-{id:"06",t:"Servicio a domicilio",p:"+$100–150",tag:"extra · se suma al servicio",d:"Voy a donde estás: recojo tu equipo o lo trabajo ahí mismo. Aplica dentro de La Piedad de Cabadas; si estás fuera, escríbeme y te digo cuánto sería.",inc:[]},
-{id:"07",t:"Placa y microsoldadura",p:"—",tag:"pausado por ahora",paused:1,d:"Pines de carga (DC Jack), parches en pistas y microsoldadura en tarjeta madre. Por el momento no ofrezco este servicio.",inc:[]}];
-const P=[["Se calienta o se apaga sola","01"],["Va lenta o necesita limpieza de sistema","02"],["Está caliente y también lenta","03"],["Tarda en arrancar o se queda sin espacio","04"],["Pantalla rota o teclado fallando","05"],["No puedo salir de casa","06"]];
-const $=s=>document.querySelector(s),wa=m=>"https://wa.me/"+WA+"?text="+encodeURIComponent(m);
-S.splice(5,1);S[5].id="06";/* el domicilio es un extra, no un servicio aparte */
-const IC={"01":"fan","02":"refresh","03":"layers","04":"chip","05":"screen","06":"chip"},NUM={"01":[350,350],"02":[350,350],"03":[600,600],"04":[250,250],"05":[250,350]};
-S.forEach(s=>{s.ic=IC[s.id];s.n=NUM[s.id]});P[5]=["No sé qué tiene","?"];
-const ico=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
-const li=a=>a.map(x=>"<li>"+x+"</li>").join("");
-/* marquee */
-$("#mqt").innerHTML=("La Piedad<b>✦</b>Río Lerma<b>✦</b>Puente Cabadas<b>✦</b>Mantenimiento<b>✦</b>Formateo<b>✦</b>SSD y RAM<b>✦</b>Pantallas<b>✦</b>").repeat(4);
-/* catálogo */
-$("#svcs").innerHTML=S.map(s=>`<div class="svc${s.paused?" paused":""}" id="srv-${s.id}"><button class="hd" aria-expanded="false"><span class="n">SRV-${s.id}</span><span class="t">${ico(s.ic)}${s.t}</span><span class="p price">${s.p}</span><span class="tgl" aria-hidden="true"></span></button><div class="bd"><div><div class="in2"><div><span class="tg">${s.tag}</span>${s.d?`<p>${s.d}</p>`:""}</div>${s.for?`<div><small>// TE SIRVE SI TU LAPTOP…</small><ul>${li(s.for)}</ul></div>`:""}${s.inc.length?`<div><small>// QUÉ INCLUYE</small><ul>${li(s.inc)}</ul></div>`:""}${s.no?`<div><small>// NO INCLUYE</small><p>${s.no}</p></div>`:""}${s.paused?"":`<a class="cta" data-s="${s.id}" href="#contacto" style="justify-self:start">PEDIR POR WHATSAPP →</a>`}</div></div></div></div>`).join("");
-document.querySelectorAll(".hd").forEach(b=>b.onclick=()=>{const o=b.parentElement.classList.toggle("open");b.setAttribute("aria-expanded",o)});
-$("#servicio").innerHTML=S.filter(s=>!s.paused).map(s=>`<option value="${s.id}">${s.t} · ${s.p}</option>`).join("");
-document.querySelectorAll("[data-s]").forEach(a=>a.onclick=()=>$("#servicio").value=a.dataset.s);
-/* diagnóstico */
-$("#probs").innerHTML=P.map((p,i)=>`<button class="prob" data-i="${i}" aria-pressed="false">${ico((S.find(x=>x.id==p[1])||{ic:"help"}).ic)}<span>${p[0]}</span><i class="tgl"></i></button>`).join("");
-document.querySelectorAll(".prob").forEach(b=>b.onclick=()=>{
- const was=b.getAttribute("aria-pressed")==="true",close=()=>{document.querySelectorAll(".prob").forEach(x=>x.setAttribute("aria-pressed","false"));document.querySelector(".card")?.remove()};if(was)return close();document.querySelectorAll(".prob").forEach(x=>x.setAttribute("aria-pressed",x==b));
- const s=S.find(x=>x.id==P[b.dataset.i][1])||{id:"",t:"Cuéntame qué pasa y te oriento",p:""};
- const tmp=document.createElement("div");document.querySelector(".card")?.remove();tmp.innerHTML=`<div class="card" role="status"><div><span class="mono" style="color:var(--amber);font-size:12px">// ${s.id?"TE CONVIENE · SRV-"+s.id:"TE ORIENTO"}</span><h3 class="mono" style="font-size:22px;margin-top:6px">${s.t}${s.p?" · "+s.p:""}</h3></div><div style="display:flex;gap:10px;align-items:center"><a class="cta" data-s="${s.id}" href="#contacto">${s.id?"COTIZAR →":"ESCRIBIRME →"}</a><button class="x" aria-label="Cerrar">✕</button></div></div>`;
- const cd=tmp.firstChild;cd.querySelector(".cta").onclick=()=>{if(s.id)$("#servicio").value=s.id};cd.querySelector(".x").onclick=close;b.after(cd);requestAnimationFrame(()=>cd.scrollIntoView({behavior:"smooth",block:innerWidth<720?"center":"nearest"}));});
-/* formulario */
-$("#form").onsubmit=e=>{e.preventDefault();const s=S.find(x=>x.id==$("#servicio").value),v=n=>document.querySelector(`[name=${n}]:checked`).value;
- const m=`Hola, quiero cotizar un servicio para mi laptop.\n\nModelo: ${$("#modelo").value}\nServicio: ${s.t} (${s.p})\nProblema: ${$("#problema").value||"—"}\nUrgencia: ${v("u")}\nLugar: ${v("d")}`;
- window.open(wa(m),"_blank")};
-/* loader + reveal */
-let c=0;const pc=$("#pct"),ld=setInterval(()=>{c+=Math.ceil(Math.random()*9);if(c>=100){c=100;clearInterval(ld);setTimeout(()=>{$("#loader").classList.add("done");document.body.classList.add("go")},250)}pc.textContent=c},60);
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&(e.target.classList.add("in"),io.unobserve(e.target))),{threshold:.12});
-document.querySelectorAll(".rv").forEach(x=>io.observe(x));
-/* barra de scroll */
-addEventListener("scroll",()=>{$("#bar").style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+"%"},{passive:true});
-/* cursor */
-const cur=$("#cur");let mx=innerWidth/2,my=innerHeight/2;
-addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx}px,${my}px)`});
-document.addEventListener("pointerover",e=>cur.classList.toggle("h",!!e.target.closest("a,button,.prob,label")));
-/* partículas */
-const cv=$("#fx"),g=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let W,H,pts=[],D=Math.min(devicePixelRatio||1,2);
-function size(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;const n=innerWidth<700?30:60;pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35*D,vy:(Math.random()-.5)*.35*D,z:.4+Math.random()}))}
-size();addEventListener("resize",size);
-function draw(){g.clearRect(0,0,W,H);const R=140*D,sy=scrollY*.12*D;
- for(const p of pts){const dx=p.x-mx*D,dy=p.y-(my*D+0),d=Math.hypot(dx,dy);
-  if(d<R){const f=(1-d/R)*1.8;p.vx+=dx/d*f*.06;p.vy+=dy/d*f*.06}
-  p.vx*=.985;p.vy*=.985;p.vx+=(Math.random()-.5)*.01;p.vy+=(Math.random()-.5)*.01;
-  p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
-  p.dy=(p.y-sy*p.z)%H;if(p.dy<0)p.dy+=H;p.hot=d<R}
- for(let i=0;i<pts.length;i++){const a=pts[i];
-  for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.dy-b.dy);
-   if(d<120*D){g.strokeStyle=`rgba(58,164,255,${(1-d/(120*D))*(a.hot||b.hot?.55:.14)})`;g.lineWidth=D;g.beginPath();g.moveTo(a.x,a.dy);g.lineTo(b.x,b.dy);g.stroke()}}
-  g.fillStyle=a.hot?"#3de0b5":"rgba(232,238,247,.55)";g.beginPath();g.arc(a.x,a.dy,(a.hot?2.4:1.3)*D*a.z,0,7);g.fill()}
- if(!still)requestAnimationFrame(draw)}
-draw();
-/* 3D: nube de puntos que cambia de forma por sección */
-if(window.THREE){(()=>{
-const T=THREE,N=innerWidth<700?2600:5500,rnd=Math.random,wide=()=>innerWidth>900;
-const r=new T.WebGLRenderer({canvas:$("#gl"),alpha:true,antialias:true}),sc=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.1,100),grp=new T.Group();
-cam.position.z=7;r.setPixelRatio(Math.min(devicePixelRatio,2));
-const mk=f=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++)a.set(f(i),i*3);return a};
-const SH=[
-mk(i=>{if(i<N*.4)return[(rnd()-.5)*6,-1.5+rnd()*.1,(rnd()-.5)*3.6];const h=rnd()*3.3;return[(rnd()-.5)*5.6,-1.4+h*.96,-1.8-h*.28]}),
-mk(()=>{const u=Math.acos(2*rnd()-1),v=rnd()*6.283,R=2.4*(1+rnd()*.04);return[R*Math.sin(u)*Math.cos(v),R*Math.cos(u),R*Math.sin(u)*Math.sin(v)]}),
-mk(()=>{const t=rnd()*6.283,k=2+Math.cos(3*t);return[k*Math.cos(2*t)*1.1+(rnd()-.5)*.3,k*Math.sin(2*t)*1.1+(rnd()-.5)*.3,Math.sin(3*t)*1.1+(rnd()-.5)*.3]}),
-mk(()=>{const x=(rnd()-.5)*8,w=(rnd()-.5)*1.5;return[x,Math.sin(x*.8)*1.3+w,Math.sin(x*2+w*3)*.3]})];
-const cur=mk(()=>[(rnd()-.5)*14,(rnd()-.5)*14,(rnd()-.5)*14]),geo=new T.BufferGeometry();
-geo.setAttribute("position",new T.BufferAttribute(cur,3));
-const col=new Float32Array(N*3),c1=new T.Color(0x2d86f5),c2=new T.Color(0x3de0b5),cc=new T.Color();for(let i=0;i<N;i++){cc.copy(c1).lerp(c2,rnd());col.set([cc.r,cc.g,cc.b],i*3)}
-geo.setAttribute("color",new T.BufferAttribute(col,3));
-const mat=new T.PointsMaterial({vertexColors:true,size:.048,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false});
-grp.add(new T.Points(geo,mat));sc.add(grp);
-let tg=SH[0],pulse=0,t=0,key=0,intro=true,bx=0,by=0,sf=0,stg=0;
-const set=k=>{key=k;tg=SH[intro&&k===0?4:k]};
-SH[4]=SH[1];set(0);
-const mkT=()=>{const w=520,c=document.createElement("canvas");c.width=c.height=w;const x=c.getContext("2d");x.fillStyle="#fff";x.font="800 250px 'JetBrains Mono',monospace";x.textAlign="center";x.textBaseline="middle";x.fillText("SP",w/2,135);x.fillText("JM",w/2,385);
- const d=x.getImageData(0,0,w,w).data,p=[];for(let y=0;y<w;y+=2)for(let X=0;X<w;X+=2)if(d[(y*w+X)*4+3]>128)p.push([X,y]);
- return p.length?mk(()=>{const q=p[(rnd()*p.length)|0];return[(q[0]-w/2)/100,(w/2-q[1])/100,(rnd()-.5)*.35]}):SH[1]};
-(document.fonts?document.fonts.load("800 250px 'JetBrains Mono'"):Promise.resolve()).catch(()=>{}).then(()=>{SH[4]=mkT();set(key)});
-setTimeout(()=>{intro=false;set(key)},5500);
-const sec={hero:0,diagnostico:1,servicios:2,proceso:3,"sobre-mi":1,contacto:0};
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){set(sec[e.target.id]??0);document.body.dataset.sec=e.target.id}}),{rootMargin:"-45% 0px -45% 0px"});
-so.observe($("#hero"));document.querySelectorAll("section").forEach(s=>so.observe(s));
-const vis=new Set(),sgo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);stg=vis.size?1:0;if(e.isIntersecting)set(+e.target.dataset.k)}),{rootMargin:"-30% 0px -30% 0px"});
-document.querySelectorAll(".stage").forEach(s=>sgo.observe(s));
-const rs=()=>{r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();bx=wide()?2.3:0;by=wide()?0:1.4;mat.opacity=wide()?.85:.5};
-rs();addEventListener("resize",rs);addEventListener("pointerdown",()=>pulse=1);
-function loop(){t+=.01;for(let i=0;i<cur.length;i++)cur[i]+=(tg[i]-cur[i])*(still?1:.045);
-geo.attributes.position.needsUpdate=true;
-grp.rotation.y=Math.sin(t*.5)*.6+(mx/innerWidth-.5)*.5;grp.rotation.x=(my/innerHeight-.5)*.3+scrollY*.0002;
-pulse=Math.max(pulse*.92,Math.min((window.SV||0)*.03,.5));sf+=(stg-sf)*.06;grp.position.set(bx*(1-sf),by*(1-sf),0);mat.opacity=(wide()?.9:.6)+sf*.1;grp.scale.setScalar((wide()?.85:.6)*(1+pulse*.1)*(1+sf*.6));
-r.render(sc,cam);if(!still)requestAnimationFrame(loop)}
-loop()})()}
-/* horario, estimado de precio y extras */
-{const h=+new Date().toLocaleString("en-US",{timeZone:"America/Mexico_City",hour:"numeric",hour12:false}),ok=h>=15&&h<20;
- $("#dot").classList.toggle("on",ok);$("#st").textContent=ok?"Respondo ahora · hasta las 8:00 pm":"Respondo de 3:00 a 8:00 pm"}
-function upd(){const s=S.find(x=>x.id==$("#servicio").value);if(!s||!s.n){$("#est").textContent="";return}
- const dom=document.querySelector("[name=d]:checked").value.includes("+$100"),lo=s.n[0]+(dom?100:0),hi=s.n[1]+(dom?150:0);
- $("#est").textContent="Mano de obra estimada: $"+lo+(hi>lo?"–$"+hi:"")+" MXN"+(dom?" (incluye domicilio)":"")+(s.tag.includes("+ refacción")?" · la pieza se cotiza aparte":"")}
-$("#form").addEventListener("change",upd);document.addEventListener("click",()=>setTimeout(upd,0));upd();
-setTimeout(()=>{const f=document.querySelector(".svc");f.classList.add("open");f.querySelector(".hd").setAttribute("aria-expanded","true")},2800);
-/* letras interactivas: cada letra reacciona al cursor */
-document.querySelectorAll("h1,h2").forEach(h=>{const ps=h.matches("h1")?[...h.querySelectorAll(".l>span")]:[h];h.setAttribute("aria-label",ps.map(e=>e.textContent).join(" "));
- ps.forEach(el=>{el.innerHTML=[...el.textContent].map(c=>c===" "?" ":`<span class="ch" aria-hidden="true">${c}</span>`).join("")})});
-if(!still&&matchMedia("(pointer:fine)").matches){let q2=0;
- addEventListener("pointermove",()=>{if(q2)return;q2=requestAnimationFrame(()=>{q2=0;
-  document.querySelectorAll("h1,h2").forEach(h=>{const b=h.getBoundingClientRect(),near=my>b.top-170&&my<b.bottom+170;
-   if(!near){if(h._on){h._on=0;h.querySelectorAll(".ch").forEach(c=>{c.style.transform="";c.style.color=""})}return}
-   h._on=1;h.querySelectorAll(".ch").forEach(c=>{const k=c.getBoundingClientRect(),dx=k.left+k.width/2-mx,dy=k.top+k.height/2-my,d=Math.hypot(dx,dy)||1,f=Math.max(0,1-d/160);
-    c.style.transform=f?`translate(${dx/d*f*20}px,${dy/d*f*20}px) rotate(${(dx>0?1:-1)*f*10}deg)`:"";c.style.color=f>.35?"var(--amber)":""})})})})}
-/* agua: cada scroll mueve el río (olas, ondas y letras que ondulan) */
-if(!still){const cv2=$("#wt"),g2=cv2.getContext("2d"),HS=[...document.querySelectorAll("h1,h2")].map(hh=>({h:hh,cs:[...hh.querySelectorAll(".ch")]}));
- let w,h,vel=0,last=scrollY,ph=0,rip=[],acc=0;
- const sz=()=>{w=cv2.width=innerWidth;h=cv2.height=innerHeight};sz();addEventListener("resize",sz);
- const L=[[.9,1,.2,"45,134,245",0],[1.4,1.6,.16,"61,224,181",16],[2.1,2.3,.12,"122,92,240",32]];
- (function wv(){const d=scrollY-last;last=scrollY;vel+=(Math.abs(d)-vel)*.15;ph+=d*.02;acc+=Math.abs(d);window.SV=vel;
-  if(acc>110&&rip.length<7){acc=0;rip.push({x:Math.random()*w,y:h*(.6+Math.random()*.35),r:4,a:.55})}
-  g2.clearRect(0,0,w,h);const amp=6+Math.min(vel*1.1,44),base=h*.84,t=performance.now()/1000;
-  L.forEach(([f,s,a,c,o],i)=>{g2.beginPath();for(let x=0;x<=w;x+=12){const y=base+o+Math.sin(x*f*.01+ph*s+t*s*.8)*amp*(1-i*.2)+Math.sin(x*f*.023-ph*.7+t)*amp*.4;x?g2.lineTo(x,y):g2.moveTo(x,y)}
-   g2.strokeStyle=`rgba(${c},${Math.min(a*3,.6)})`;g2.lineWidth=1.5;g2.stroke();g2.lineTo(w,h);g2.lineTo(0,h);g2.closePath();g2.fillStyle=`rgba(${c},${a})`;g2.fill()});
-  rip=rip.filter(p=>p.a>.03);rip.forEach(p=>{p.r+=1.8;p.a*=.965;g2.strokeStyle=`rgba(61,224,181,${p.a})`;g2.lineWidth=1.5;g2.beginPath();g2.ellipse(p.x,p.y,p.r,p.r*.35,0,0,6.283);g2.stroke()});
-  const A=Math.min(vel*.55,10);
-  HS.forEach(o=>{const b=o.h.getBoundingClientRect(),on=b.bottom>0&&b.top<h&&A>.25;if(!on&&!o.was)return;o.was=on;o.cs.forEach((c,i)=>{c.style.translate=on?`0 ${Math.sin(i*.6+ph*1.5)*A}px`:""})});
-  requestAnimationFrame(wv)})()}
-/* transición de cortina entre secciones */
-if(!still)document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
- const id=a.getAttribute("href"),w=$("#wipe"),tt=id==="#top"?null:document.querySelector(id);
- if(id!=="#top"&&!tt)return;e.preventDefault();w.className="in";
- setTimeout(()=>{tt?tt.scrollIntoView({behavior:"instant"}):scrollTo({top:0,behavior:"instant"});w.className="out";setTimeout(()=>w.className="",650)},520)});
-/* sonido opcional (apagado por defecto) */
-let ac=null,on=false,dr=null;const sb=$("#snd");
-function tick(f,d,v){if(!on)return;const o=ac.createOscillator(),g2=ac.createGain();o.type="sine";o.frequency.value=f;g2.gain.setValueAtTime(v,ac.currentTime);g2.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(g2).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
-sb.onclick=()=>{on=!on;if(on){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
- const g2=ac.createGain(),fl=ac.createBiquadFilter();fl.type="lowpass";fl.frequency.value=260;g2.gain.value=.03;
- const os=[55,82.4,110.3].map(f=>{const o=ac.createOscillator();o.type="sawtooth";o.frequency.value=f;o.connect(fl);o.start();return o});
- fl.connect(g2).connect(ac.destination);dr={g:g2,os}}
- else if(dr){dr.g.gain.value=0;dr.os.forEach(o=>o.stop());dr=null}
- sb.textContent="sonido: "+(on?"on":"off");sb.setAttribute("aria-pressed",on);tick(440,.15,.06)};
-document.addEventListener("pointerover",e=>{if(e.target.closest("a,button,.prob,label"))tick(620+rnd()*240,.05,.025)});
-document.addEventListener("pointerdown",()=>tick(200,.14,.06));
+function createWorld(){
+ scene=new THREE.Scene();scene.background=new THREE.Color(0x071019);scene.fog=new THREE.FogExp2(0x071019,.0058);
+ camera=new THREE.PerspectiveCamera(isMobile?55:48,innerWidth/innerHeight,.1,250);camera.position.set(0,isMobile?3.25:3.3,isMobile?7.7:7.6);
+ scene.add(new THREE.HemisphereLight(0xb5d9e9,0x08131d,1.55));const key=new THREE.DirectionalLight(0xd7eef5,1.45);key.position.set(-6,10,8);scene.add(key);
+ const leftGlow=new THREE.PointLight(0x3995ff,48,45);leftGlow.position.set(-6,5,1);scene.add(leftGlow);const rightGlow=new THREE.PointLight(0x55e2c0,43,42);rightGlow.position.set(6,5,-17);scene.add(rightGlow);
+ // One continuous reflective gallery. Different bays evolve along the same architectural spine.
+ const floorGeo=new THREE.PlaneGeometry(20,145,isMobile?12:20,isMobile?48:82);floorGeo.rotateX(-Math.PI/2);floorBase=floorGeo.attributes.position.array.slice();floorMesh=new THREE.Mesh(floorGeo,new THREE.MeshPhysicalMaterial({color:0x142d3c,metalness:.77,roughness:.2,clearcoat:1,clearcoatRoughness:.16}));floorMesh.position.set(0,-.08,-53);scene.add(floorMesh);
+ const baseFloor=new THREE.Mesh(new THREE.PlaneGeometry(21,148),new THREE.MeshBasicMaterial({color:0x07131d}));baseFloor.rotation.x=-Math.PI/2;baseFloor.position.set(0,-.13,-53);scene.add(baseFloor);
+ // Inlaid guide rails on the floor lead the eye through the whole route.
+ for(const x of [-8.7,-8.05,8.05,8.7])tube(scene,[[x,.025,9],[x,.025,-25],[x,.025,-72],[x,.025,-124]],.018,x<0?0x3995ff:0x55e2c0,.72);
+ for(let z=7;z>-128;z-=4.6){const line=box(scene,0,.012,z,15.6,.012,.025,metal(0x31536a,.42,.35,0x123a4f,.25));line.material.transparent=true;line.material.opacity=.25}
+ // Sculpted arch ribs and side fins (same gallery through all chapters).
+ const ribMat=metal(0x203b4e,.26,.78,0x0b202e,.38),accentMat=new THREE.MeshBasicMaterial({color:0x55e2c0,transparent:true,opacity:.52});
+ for(let z=4;z>-125;z-=9.2){const pts=[[-8,0,z],[-8,3.4,z],[-7,5.6,z],[-4.8,7.2,z],[0,7.55,z],[4.8,7.2,z],[7,5.6,z],[8,3.4,z],[8,0,z]];const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const arch=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.07,10,false),ribMat);scene.add(arch);const accent=new THREE.Mesh(new THREE.TubeGeometry(curve,90,.018,7,false),accentMat);accent.position.z=-.12;scene.add(accent);box(scene,-8.05,3.05,z,.22,6.1,.24,ribMat);box(scene,8.05,3.05,z,.22,6.1,.24,ribMat)}
+ // Ceiling fins add depth but leave the signs unobstructed.
+ for(let i=-5;i<=5;i++){const fin=box(scene,i*1.38,7.45,-53,.035,.035,145,metal(i%2?0x3995ff:0x55e2c0,.3,.6,i%2?0x123a77:0x0a4a40,.45))}
+ for(let i=0;i<7;i++){const l=new THREE.PointLight([0x55e2c0,0x3995ff,0x55e2c0,0x8d82ff,0x3995ff,0x55e2c0,0x72d8d0][i],i===0?24:0,30,2);l.position.set(i%2?4:-4,4.8,-i*19-3);scene.add(l);stageLights.push(l)}
+ const count=isMobile?440:920,positions=new Float32Array(count*3),colors=new Float32Array(count*3);particlesBase=new Float32Array(count*3);
+ for(let i=0;i<count;i++){const x=(Math.random()-.5)*18.5,y=.6+Math.random()*7.4,z=8-Math.random()*137;positions.set([x,y,z],i*3);particlesBase.set([x,y,z],i*3);const col=new THREE.Color(Math.random()>.52?0x55e2c0:0x3995ff);colors.set([col.r,col.g,col.b],i*3)}
+ const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(positions,3));pg.setAttribute('color',new THREE.BufferAttribute(colors,3));particles=new THREE.Points(pg,new THREE.PointsMaterial({size:isMobile?.025:.032,vertexColors:true,transparent:true,opacity:.68,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(particles);
+}
+function makeEntry(){const g=addStageRoot(0);
+ // Unseen-inspired reception atrium: pale stone, fluted side walls and a shallow reflecting pool.
+ const stone=metal(0xc4d0cd,.7,.18,0x253a40,.04);for(const side of [-1,1]){box(g,side*8.55,3.35,-2.7,.24,6.7,12,stone);for(let i=0;i<18;i++)box(g,side*(7.7+i*.12),3.4,-2.7,.035,6.5,.18,metal(i%2?0xd5dcd7:0xaebdc0,.62,.2));}
+ const basin=new THREE.Mesh(new THREE.PlaneGeometry(16.8,13.8,isMobile?12:18,isMobile?16:22),new THREE.MeshPhysicalMaterial({color:0x91aeb4,metalness:.52,roughness:.15,clearcoat:1,clearcoatRoughness:.12,transparent:true,opacity:.7}));basin.rotation.x=-Math.PI/2;basin.position.set(0,-.035,-1.6);g.add(basin);
+ const plinthMat=metal(0x9eafb1,.28,.62,0x243f47,.12);for(const x of (isMobile?[0]:[-4.38,4.38])){const pl=box(g,x,.06,-2.65,isMobile?4.25:4.65,.18,3.8,plinthMat);const edge=box(g,x,.17,-2.65,isMobile?3.95:4.2,.025,3.25,metal(0x55e2c0,.18,.55,0x15584e,.8));}
+ // Suspended SPJM sculpture: a luminous knot with fine orbital rings.
+ const sculpture=new THREE.Group();sculpture.position.set(0,isMobile?5.55:5.65,-1.0);sculpture.scale.setScalar(isMobile?.58:1);g.add(sculpture);const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(1.0,.045,220,12,2,3),new THREE.MeshPhysicalMaterial({color:0x55e2c0,metalness:.78,roughness:.17,emissive:0x0d5c50,emissiveIntensity:.7,clearcoat:1}));sculpture.add(knot);const ring1=new THREE.Mesh(new THREE.TorusGeometry(1.55,.014,8,130),new THREE.MeshBasicMaterial({color:0x3995ff,transparent:true,opacity:.8}));ring1.rotation.set(.8,.25,.1);sculpture.add(ring1);const ring2=ring1.clone();ring2.material=ring1.material.clone();ring2.material.color.set(0x55e2c0);ring2.rotation.set(1.45,.7,.6);ring2.scale.setScalar(1.16);sculpture.add(ring2);sculpture.userData.spin=.12;
+ physicalPanel(g,{x:0,y:isMobile?6.45:3.25,z:2.05,w:isMobile?4.1:5.3,h:isMobile?1.05:1.48,accent:0x287c83,kicker:'LA PIEDAD · MICHOACÁN · MÉXICO',title:'SPJM TECH',titleSize:isMobile?70:83,titleY:isMobile?180:205,body:'Tecnología que conecta ideas y soluciones.',bodySize:isMobile?31:39,bodyMaxLines:1,light:true});
+ const choices=isMobile?[
+  {x:0,y:3.42,accent:0x3995ff,kicker:'01 / HARDWARE',title:'SERVICIO TÉCNICO',titleSize:57,body:'Laptop · diagnóstico · mantenimiento',items:[],action:'ENTRAR AL ÁREA',url:'/servicio-tecnico'},
+  {x:0,y:.45,accent:0x287c83,kicker:'02 / SOFTWARE',title:'SOFTWARE & DESARROLLO',titleSize:49,body:'Web · sistemas · automatización',items:[],action:'ENTRAR AL ÁREA',url:'/software'}
+ ]:[
+  {x:-4.38,y:2.28,accent:0x3995ff,kicker:'01 / HARDWARE',title:'SERVICIO\nTÉCNICO',titleSize:73,body:'Mantenimiento, diagnóstico y reparación de laptops.',items:['Formateo y optimización','Upgrades y mantenimiento'],action:'ENTRAR AL ÁREA',url:'/servicio-tecnico'},
+  {x:4.38,y:2.28,accent:0x287c83,kicker:'02 / SOFTWARE',title:'SOFTWARE &\nDESARROLLO',titleSize:66,body:'Soluciones digitales para personas y negocios.',items:['Páginas web y sistemas','Aplicaciones y automatización'],action:'ENTRAR AL ÁREA',url:'/software'}
+ ];
+ for(const c of choices){const portal=new THREE.Group();portal.position.set(c.x,c.y,isMobile?-2.35:-2.55);g.add(portal);const w=isMobile?3.85:4.36,h=isMobile?2.35:3.35;const archPts=[[-w/2,-h/2,0],[-w/2,h/2-.45,0],[-w*.34,h/2+.08,0],[0,h/2+.2,0],[w*.34,h/2+.08,0],[w/2,h/2-.45,0],[w/2,-h/2,0]];tube(portal,archPts,.045,c.accent,.98);physicalPanel(portal,{x:0,y:0,z:.04,w:isMobile?3.62:4.08,h:isMobile?2.16:3.12,accent:c.accent,kicker:c.kicker,title:c.title,titleSize:c.titleSize,titleY:isMobile?215:238,body:c.body,bodySize:isMobile?43:42,items:c.items,itemSize:34,action:c.action,light:true,onClick:()=>location.href=c.url});const base=new THREE.Mesh(new THREE.TorusGeometry(isMobile?.85:1.15,.025,10,80),new THREE.MeshBasicMaterial({color:c.accent,transparent:true,opacity:.78}));base.rotation.x=Math.PI/2;base.position.y=-h/2-.16;portal.add(base);const orbital=orb(portal,0,h/2+.37,-.1,.15,c.accent);orbital.userData.spin=.28;}
+}
+function makeLaptop(parent){const g=new THREE.Group();g.position.set(3.25,.12,-21.5);parent.add(g);const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.72,.25,64),metal(0x1c3446,.2,.84,0x0b2838,.25));plinth.position.y=.12;g.add(plinth);const base=box(g,0,.55,0,2.55,.13,1.74,metal(0x9babb5,.2,.9,0x182c3b,.16));base.rotation.x=-.035;const bezel=box(g,0,1.48,-.72,2.52,1.78,.13,metal(0x9aabb8,.2,.85,0x142c3b,.18));bezel.rotation.x=-.08;const tex=makeSignTexture({kicker:'SPJM / HARDWARE LAB',title:'DIAGNÓSTICO',titleSize:64,titleY:270,body:'Temperatura · memoria · almacenamiento',bodySize:38,items:['Rendimiento','Estado del equipo'],itemSize:31,accent:'#3995ff'});const screen=new THREE.Mesh(new THREE.PlaneGeometry(2.34,1.6),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));screen.position.set(0,1.48,-.645);screen.rotation.x=-.08;g.add(screen);for(let r=0;r<5;r++)for(let c=0;c<13;c++)box(g,-1.08+c*.18,.63,.52-r*.17,.13,.02,.09,metal(0x344e60,.5,.5));g.userData.floatY=.12;g.userData.floatAmp=.025;return g}
+function makeHardware(){const g=addStageRoot(1);if(isMobile){physicalPanel(g,{x:0,y:5.35,z:-19.5,w:4.15,h:2.7,accent:0x3995ff,kicker:'01 / HARDWARE & SUPPORT',title:'CUIDADO PARA\nTU EQUIPO',titleSize:61,titleY:220,body:'Revisión técnica y soluciones claras.',bodySize:42,items:['Diagnóstico','Mantenimiento','Formateo y upgrades'],itemSize:34,action:'VER SERVICIOS',onClick:()=>location.href='/servicio-tecnico'});makeLaptop(g);physicalPanel(g,{x:0,y:1.1,z:-25.5,w:3.9,h:1.95,accent:0x55e2c0,kicker:'SERVICIO',title:'REPARAR · MEJORAR',titleSize:43,titleY:230,body:'Atención clara y práctica.',bodySize:39})}else{physicalPanel(g,{x:-4.05,y:3.2,z:-19.5,w:4.85,h:3.5,accent:0x3995ff,kicker:'01 / HARDWARE & SUPPORT',title:'CUIDADO PARA\nTU EQUIPO',titleSize:69,titleY:220,body:'Revisión técnica y soluciones claras para tu laptop.',bodySize:42,items:['Diagnóstico de fallas','Limpieza y mantenimiento','Formateo y optimización','Memoria y almacenamiento'],itemSize:33,action:'VER SERVICIOS',onClick:()=>location.href='/servicio-tecnico'});makeLaptop(g);physicalPanel(g,{x:4.05,y:2.75,z:-24.5,w:3.85,h:2.35,accent:0x55e2c0,kicker:'MANTENIMIENTO',title:'REPARAR.\nMEJORAR.',titleSize:58,titleY:230,body:'Trabajo explicado sin complicaciones.',bodySize:35})}for(let i=0;i<5;i++){const p=[];for(let j=0;j<25;j++){const q=j/24;p.push([(isMobile?0:3.25)+Math.sin(q*5+i*.55)*(.32+i*.06),2.4+q*1.8,-21.9+Math.cos(q*4+i*.3)*.24])}tube(g,p,.013,i%2?0x55e2c0:0x3995ff,.62)}}
+function makeSoftware(){const g=addStageRoot(2);if(isMobile){physicalPanel(g,{x:0,y:5.25,z:-38.5,w:4.15,h:2.75,accent:0x55e2c0,kicker:'02 / SOFTWARE & DEVELOPMENT',title:'IDEAS QUE SE\nVUELVEN SISTEMAS',titleSize:56,titleY:218,body:'Soluciones digitales para simplificar procesos.',bodySize:40,items:['Páginas web','Sistemas y bases de datos','Automatización'],itemSize:32,action:'EXPLORAR SOFTWARE',onClick:()=>location.href='/software'});const rackGroup=new THREE.Group();rackGroup.position.set(-1.6,0,-42);g.add(rackGroup);for(let n=0;n<2;n++){box(rackGroup,n*1.3,2.05,0,.98,4.1,.8,metal(0x142e40,.25,.82,0x0b2032,.35));for(let row=0;row<7;row++)box(rackGroup,n*1.3,3.55-row*.48,.43,.7,.2,.035,metal(0x25485c,.35,.5,row%2?0x0e5c50:0x123e77,.7))}const screen= new THREE.Group();screen.position.set(1.75,1.65,-42.5);g.add(screen);const tex=makeSignTexture({kicker:'DIGITAL LAB',title:'WEB · DATA',titleSize:68,titleY:250,body:'Interfaces, datos y procesos.',bodySize:42,accent:'#55e2c0'});box(screen,0,0,0,2.45,1.75,.14,metal(0x8ba2af,.2,.86));const face=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.6),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.z=.085;screen.add(face)}else{physicalPanel(g,{x:0,y:3.45,z:-38.5,w:5.15,h:3.55,accent:0x55e2c0,kicker:'02 / SOFTWARE & DEVELOPMENT',title:'IDEAS QUE\nSE VUELVEN\nSISTEMAS',titleSize:61,titleY:195,body:'Diseñamos herramientas digitales para simplificar procesos.',bodySize:36,items:['Páginas web y aplicaciones','Sistemas administrativos','Bases de datos','Automatización'],itemSize:30,action:'EXPLORAR SOFTWARE',onClick:()=>location.href='/software'});const rackGroup=new THREE.Group();rackGroup.position.set(-4.35,0,-40.6);g.add(rackGroup);for(let n=0;n<3;n++){box(rackGroup,n*1.3,2.4,0,1.02,4.8,.9,metal(0x142e40,.25,.82,0x0b2032,.35));const outline=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.05,4.84,.94)),new THREE.LineBasicMaterial({color:n%2?0x55e2c0:0x3995ff}));outline.position.set(n*1.3,2.4,0);rackGroup.add(outline);for(let row=0;row<8;row++){box(rackGroup,n*1.3,4.25-row*.49,.48,.73,.21,.035,metal(0x25485c,.35,.5,row%2?0x0e5c50:0x123e77,.7));for(let k=0;k<3;k++){const led=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),new THREE.MeshBasicMaterial({color:k%2?0x55e2c0:0x3995ff}));led.position.set(n*1.3-.24+k*.22,4.25-row*.49,.53);rackGroup.add(led)}}}const monitorData=[{x:4.2,y:4.2,title:'WEB',body:'Interfaces adaptables.',accent:0x3995ff},{x:4.2,y:1.75,title:'SISTEMAS',body:'Datos y procesos.',accent:0x55e2c0}];for(const item of monitorData){const m=new THREE.Group();m.position.set(item.x,item.y,-41.5);g.add(m);box(m,0,0,0,2.8,1.95,.15,metal(0x8ba2af,.2,.86));const tex=makeSignTexture({kicker:'DIGITAL LAB',title:item.title,titleSize:78,titleY:285,body:item.body,bodySize:43,accent:'#'+new THREE.Color(item.accent).getHexString()});const face=new THREE.Mesh(new THREE.PlaneGeometry(2.62,1.77),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.z=.085;m.add(face);box(m,0,-1.1,0,.18,.44,.2,metal(0x557082,.2,.8))}}}
+function projectDisplay(parent,x,z,color,kicker,title,body){const g=new THREE.Group();g.position.set(x,2.85,z);parent.add(g);box(g,0,0,0,3.9,3.0,.22,metal(0x193347,.22,.82,color,.14));const tex=makeSignTexture({kicker,title,titleSize:72,titleY:258,body,bodySize:42,action:'CAPACIDAD SPJM',accent:'#'+new THREE.Color(color).getHexString()});const face=new THREE.Mesh(new THREE.PlaneGeometry(3.74,2.84),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.z=.125;g.add(face);const ring=new THREE.Mesh(new THREE.TorusGeometry(.7,.018,8,64),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.7}));ring.position.set(1.12,1.05,.18);g.add(ring);return g}
+function makeCapabilities(){const g=addStageRoot(3);if(isMobile){physicalPanel(g,{x:0,y:6.1,z:-57.5,w:4.05,h:1.55,accent:0x9b8cff,kicker:'03 / CAPACIDADES',title:'LO QUE PODEMOS CREAR',titleSize:47,titleY:215,body:'Ejemplos de soluciones digitales.',bodySize:37});projectDisplay(g,0,-60,0x3995ff,'01 / SISTEMAS','SISTEMAS\nDE GESTIÓN','Inventarios, registros y control.');projectDisplay(g,0,-65,0x55e2c0,'02 / WEB','EXPERIENCIAS\nWEB','Sitios e interfaces digitales.');projectDisplay(g,0,-70,0x9b8cff,'03 / AUTOMATION','AUTOMATIZACIÓN','Flujos de trabajo más simples.')}else{physicalPanel(g,{x:0,y:6.0,z:-57.5,w:6.0,h:1.72,accent:0x9b8cff,kicker:'03 / CAPACIDADES',title:'DE LA IDEA A LO FUNCIONAL',titleSize:49,titleY:216,body:'Ejemplos de soluciones que podemos desarrollar.',bodySize:35});projectDisplay(g,-4.05,-60,0x3995ff,'01 / SISTEMAS','SISTEMAS\nDE GESTIÓN','Inventarios, registros y control de operaciones.');projectDisplay(g,0,-60,0x55e2c0,'02 / WEB','EXPERIENCIAS\nWEB','Sitios, interfaces y presencia digital.');projectDisplay(g,4.05,-60,0x9b8cff,'03 / AUTOMATION','AUTOMATIZACIÓN','Flujos de trabajo y tareas repetitivas.')}}
+function makeProcess(){const g=addStageRoot(4);physicalPanel(g,{x:0,y:isMobile?6.2:6.0,z:-76.5,w:isMobile?4.05:5.9,h:isMobile?1.52:1.68,accent:0x3995ff,kicker:'04 / CÓMO TRABAJAMOS',title:'UN PROCESO CLARO',titleSize:isMobile?48:55,titleY:215,body:'Acompañamiento directo en cada etapa.',bodySize:37});const data=isMobile?[[0,'01','ESCUCHAMOS','Entendemos lo que necesitas.',-78.5],[0,'02','PROPONEMOS','Definimos solución y alcance.',-83.5],[0,'03','RESOLVEMOS','Desarrollamos y probamos.',-88.5]]:[[-4.3,'01','ESCUCHAMOS','Entendemos tu necesidad y el resultado que buscas.',-78.5],[0,'02','PROPONEMOS','Definimos solución, alcance y presupuesto.',-78.5],[4.3,'03','RESOLVEMOS','Desarrollamos, probamos y explicamos el resultado.',-78.5]];for(const [x,n,title,body,z] of data){const pillar=new THREE.Group();pillar.position.set(x,2.55,z);g.add(pillar);box(pillar,0,-.82,0,.16,2.5,.16,metal(0x34546b,.24,.8,0x163b52,.4));orb(pillar,0,.65,0,.47,0x55e2c0);physicalPanel(pillar,{x:0,y:-1.35,z:.1,w:isMobile?3.9:3.85,h:2.05,accent:0x55e2c0,kicker:'ETAPA '+n,title,titleSize:50,titleY:250,body,bodySize:40})}}
+function makePhilosophy(){const g=addStageRoot(5);physicalPanel(g,{x:0,y:isMobile?4.4:3.5,z:-95.5,w:isMobile?4.1:5.9,h:isMobile?3.1:3.5,accent:0x55e2c0,kicker:'05 / FILOSOFÍA SPJM',title:'TECNOLOGÍA\nQUE RESUELVE.',titleSize:isMobile?63:72,titleY:232,body:'Herramientas útiles. Comunicación clara.',bodySize:39,items:['Cuidamos los detalles','Explicamos sin complicaciones','Buscamos soluciones prácticas'],itemSize:31});for(let i=0;i<3;i++){const x=isMobile?0:-4.7+i*4.7;const y=isMobile?1.0:2.1;const z=isMobile?-99.5-i*1.4:-98;orb(g,x,y,z,.48,i===1?0x3995ff:0x55e2c0);const r=new THREE.Mesh(new THREE.TorusGeometry(.8,.014,8,80),new THREE.MeshBasicMaterial({color:i===1?0x3995ff:0x55e2c0,transparent:true,opacity:.64}));r.position.set(x,y,z);r.rotation.x=Math.PI/2.3;g.add(r)}}
+function makeContact(){const g=addStageRoot(6);physicalPanel(g,{x:0,y:isMobile?5.2:3.65,z:-114.5,w:isMobile?4.1:6.4,h:isMobile?2.7:3.55,accent:0x55e2c0,kicker:'06 / CONTACTO',title:'HABLEMOS DE\nTU PROYECTO.',titleSize:isMobile?62:72,titleY:235,body:'Cuéntanos qué necesitas. Encontremos el siguiente paso.',bodySize:38,items:['Servicio técnico','Desarrollo digital','La Piedad · Michoacán'],itemSize:31});const cards=isMobile?[{x:0,y:1.55,z:-118.0,w:3.9,title:'WHATSAPP',color:0x55e2c0,click:()=>{if(CONTACT.whatsapp)location.href='https://wa.me/'+CONTACT.whatsapp;else showToast('Configura CONTACT.whatsapp en el archivo antes de publicar.')}},{x:0,y:-.65,z:-121.0,w:3.9,title:'CORREO',color:0x3995ff,click:()=>{if(CONTACT.email)location.href='mailto:'+CONTACT.email;else showToast('Configura CONTACT.email en el archivo antes de publicar.')}}]:[{x:-3.65,y:1.65,z:-117.5,w:3.65,title:'WHATSAPP',color:0x55e2c0,click:()=>{if(CONTACT.whatsapp)location.href='https://wa.me/'+CONTACT.whatsapp;else showToast('Configura CONTACT.whatsapp en el archivo antes de publicar.')}},{x:3.65,y:1.65,z:-117.5,w:3.65,title:'CORREO',color:0x3995ff,click:()=>{if(CONTACT.email)location.href='mailto:'+CONTACT.email;else showToast('Configura CONTACT.email en el archivo antes de publicar.')}}];for(const c of cards)physicalPanel(g,{x:c.x,y:c.y,z:c.z,w:c.w,h:1.85,accent:c.color,kicker:'CONTACTO DIRECTO',title:c.title,titleSize:52,titleY:245,body:c.title==='WHATSAPP'?'Atención y consultas.':'Cuéntanos tu proyecto.',bodySize:39,action:c.title==='WHATSAPP'?'ABRIR':'ESCRIBIR',onClick:c.click})}
+
+function getProgress(){const y=scrollY;for(let i=0;i<chapters.length-1;i++){const a=chapters[i].offsetTop,b=chapters[i+1].offsetTop;if(y<=b)return i+THREE.MathUtils.clamp((y-a)/Math.max(1,b-a),0,1)}return 6}
+function navTo(index){const el=chapters[Math.max(0,Math.min(6,index))];window.scrollTo({top:el.offsetTop,behavior:reduced?'auto':'smooth'});$('#mobileNav').classList.remove('open');$('#menuButton').setAttribute('aria-expanded','false');$('#menuButton').textContent='ZONAS +'}
+function updateHUD(p){const stage=Math.max(0,Math.min(6,Math.floor(p+.08)));$('#chapterNumber').textContent=String(stage).padStart(2,'0')+' / 06';$('#chapterName').textContent=chapterNames[stage];$('#chapterFill').style.width=(p/6*100)+'%';$('#progressFill').style.width=(p/6*100)+'%';$('#scrollPrompt').style.opacity=p<.35?'1':'.48';$$('[data-go]').forEach(b=>b.classList.toggle('active',Number(b.dataset.go)===stage))}
+function bindNavigation(){$$('[data-go]').forEach(b=>b.addEventListener('click',()=>navTo(Number(b.dataset.go))));$('#brandHome').addEventListener('click',e=>{e.preventDefault();navTo(0)});$('#menuButton').addEventListener('click',()=>{const open=$('#mobileNav').classList.toggle('open');$('#menuButton').setAttribute('aria-expanded',String(open));$('#menuButton').textContent=open?'ZONAS ×':'ZONAS +'});addEventListener('scroll',()=>{targetProgress=getProgress();updateHUD(targetProgress)},{passive:true});updateHUD(0)}
+function bindWorld(){const c=$('#world');c.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;dragDistance=0;dragStart={x:e.clientX,y:e.clientY,scroll:scrollY};c.classList.add('dragging')});c.addEventListener('pointermove',e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2;if(dragging&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;dragDistance+=Math.abs(dx)+Math.abs(dy);if(Math.abs(dx)>Math.abs(dy)*1.18){lookX=THREE.MathUtils.clamp(lookX-dx*.0021,-.42,.42);lookY=THREE.MathUtils.clamp(lookY+dy*.0012,-.18,.18)}dragStart={x:e.clientX,y:e.clientY,scroll:dragStart.scroll}}});const release=e=>{dragging=false;c.classList.remove('dragging');if(dragDistance<8&&Math.abs(scrollY-(dragStart?.scroll??scrollY))<5){const r=c.getBoundingClientRect();pointerNdc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointerNdc,camera);const available=hitTargets.filter(h=>{for(let n=h.group;n;n=n.parent){if(!n.visible)return false}return true});const hit=raycaster.intersectObjects(available.map(h=>h.mesh),false)[0];if(hit)available.find(h=>h.mesh===hit.object)?.onClick?.()}dragStart=null};c.addEventListener('pointerup',release);c.addEventListener('pointercancel',()=>{dragging=false;dragStart=null;c.classList.remove('dragging')})}
+function revealByScroll(p,time){stageRoots.forEach((list,i)=>{const should=i===0||p>i-.48;for(const g of list){if(should&&!g.visible){g.visible=true;g.userData.revealAt=time;g.scale.setScalar(.92)}if(g.visible&&g.userData.revealAt!==undefined){const q=Math.min(1,(time-g.userData.revealAt)*3.4);g.scale.setScalar(.92+.08*(1-Math.pow(1-q,3)));if(q>=1)delete g.userData.revealAt}}})}
+function animate(){const dt=Math.min(clock.getDelta(),.04),time=clock.elapsedTime;targetProgress=getProgress();smoothProgress+=(targetProgress-smoothProgress)*(1-Math.exp(-dt*13));const t=THREE.MathUtils.clamp(smoothProgress/6,0,1);const desired=positionCurve.getPoint(t),focus=targetCurve.getPoint(t);camera.position.lerp(desired,1-Math.exp(-dt*15));focus.add(new THREE.Vector3(lookX+pointerX*.016,lookY-pointerY*.011,0));camera.lookAt(focus);revealByScroll(smoothProgress,time);
+ const stage=Math.min(6,Math.floor(smoothProgress+.48));stageLights.forEach((l,i)=>l.intensity=THREE.MathUtils.damp(l.intensity,i===stage?28:1.2,2.8,dt));
+ if(floorMesh){const a=floorMesh.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){const x=floorBase[i],z=floorBase[i+2];a[i+1]=floorBase[i+1]+Math.sin(x*.43+time*.56)*.018+Math.cos(z*.22-time*.42)*.024}floorMesh.geometry.attributes.position.needsUpdate=true;floorMesh.geometry.computeVertexNormals()}
+ if(particles){const a=particles.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]=particlesBase[i]+Math.sin(time*.2+particlesBase[i+2]*.07)*.1;a[i+1]=particlesBase[i+1]+Math.cos(time*.24+particlesBase[i]*.18)*.08}particles.geometry.attributes.position.needsUpdate=true}
+ scene.traverse(o=>{if(o.userData?.spin)o.rotation.y+=dt*o.userData.spin;if(o.userData?.floatY!==undefined)o.position.y=o.userData.floatY+Math.sin(time*.8+o.position.x)* (o.userData.floatAmp||.07)});updateHUD(smoothProgress);renderer.render(scene,camera)}
+const positionCurve=new THREE.CatmullRomCurve3([[0,isMobile?3.25:3.25,isMobile?7.7:7.6],[0,3.4,-9.5],[0,3.4,-28.5],[0,3.45,-47.5],[0,3.45,-66.5],[0,3.45,-85.5],[0,3.5,-104.5]].map(vec),false,'centripetal');
+const targetCurve=new THREE.CatmullRomCurve3([[0,isMobile?2.9:2.45,-.7],[0,isMobile?3.1:2.55,-19.5],[0,2.55,-38.5],[0,3.15,-57.5],[0,2.65,-76.5],[0,2.7,-95.5],[0,2.85,-114.5]].map(vec),false,'centripetal');
+function showToast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove('show'),3400)}
+const audio=$('#ambient');function fadeAudio(target,duration=850){cancelAnimationFrame(audioRAF);const from=audio.volume,start=performance.now();const tick=now=>{const q=Math.min(1,(now-start)/duration);audio.volume=from+(target-from)*(q*q*(3-2*q));if(q<1)audioRAF=requestAnimationFrame(tick);else if(target===0)audio.pause()};audioRAF=requestAnimationFrame(tick)}
+async function toggleAudio(){try{if(audioEnabled){audioEnabled=false;fadeAudio(0,650)}else{audio.volume=0;await audio.play();audioEnabled=true;fadeAudio(Number($('#volume').value)/100,1100)}$('#soundButton').textContent=audioEnabled?'SONIDO ON':'SONIDO OFF';$('#soundButton').classList.toggle('active',audioEnabled);$('#soundButton').setAttribute('aria-pressed',String(audioEnabled))}catch(e){showToast('Comprueba que spjm-lounge-original.mp3 esté junto al HTML.')}}
+$('#soundButton').addEventListener('click',toggleAudio);$('#volume').addEventListener('input',e=>{if(audioEnabled){cancelAnimationFrame(audioRAF);audio.volume=Number(e.target.value)/100}});
+function resize(){if(!renderer)return;camera.aspect=innerWidth/innerHeight;camera.fov=isMobile?53:49;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.25:1.7))}
+async function init(){try{await document.fonts.ready;renderer=new THREE.WebGLRenderer({canvas:$('#world'),antialias:!isMobile,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.25:1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;clock=new THREE.Clock();createWorld();makeEntry();makeHardware();makeSoftware();makeCapabilities();makeProcess();makePhilosophy();makeContact();camera.lookAt(0,2.45,-.7);bindNavigation();bindWorld();addEventListener('resize',resize);renderer.setAnimationLoop(animate)}catch(err){console.error('SPJM WebGL:',err);$('#fallback').classList.add('show');showToast('La experiencia 3D no pudo iniciarse en este navegador.')}}
+init();
 </script>
 </body>
 </html>
